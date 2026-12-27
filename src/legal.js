@@ -11,7 +11,7 @@ export default {
       [
         "What we collect",
         [
-          "Your name, phone number, email address, the address of the property, details of the job, any photos you send, and payment and invoice records."
+          "Your name, phone number, email address, the address of the property, details of the job, any photos you send, and payment and invoice records. If you leave a review, your name, rating and comments, which we may publish on our website after checking them. Ask us at any time to remove your review."
         ]
       ],
       [
@@ -25,7 +25,7 @@ export default {
       [
         "Who we share it with",
         [
-          "Our email, phone and website providers, payment providers, accountant, and any subcontractor working on your job. We also share information where the law requires it. We do not sell your information.",
+          "Our email, phone, website and database providers, payment providers, accountant, and any subcontractor working on your job. We also share information where the law requires it. We do not sell your information.",
           "Some providers may handle information outside the UK. Where they do, appropriate legal safeguards are required."
         ]
       ],

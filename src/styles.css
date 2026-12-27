@@ -62,3 +62,14 @@ footer div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 @keyframes paint{from{transform:scaleX(0)}}
 @supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.reviews{padding-bottom:96px}
+.reviews>h2{font-size:40px;margin-bottom:32px}
+.reviews blockquote{margin:0;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.stars{color:#8A6314;letter-spacing:2px}
+cite{font-style:normal;font-weight:500}
+.reviews form{max-width:560px;margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.reviews label{width:100%;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.reviews input,.reviews select,.reviews textarea{width:100%;font:inherit;font-size:16px;padding:12px;background:#fff;color:#1C2321;border:1px solid #1C2321}
+.reviews .trap{position:absolute;left:-9999px}
+.reviews button.btn{border:0}
+.note{font-size:13px}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import legal from './legal.js'
+import Reviews, { reviewsOn } from './Reviews.jsx'
 
 const PHONE = '07833 889202'
 const EMAIL = 'steadyarif365@gmail.com'
@@ -91,6 +92,8 @@ function Home() {
             ))}
           </div>
         </section>
+
+        {reviewsOn && <Reviews />}
 
         <section id="contact" className="contact">
           <div className="quote">
