@@ -14,6 +14,17 @@ const colours = [
   { name: 'Limewash', hex: '#D8D2C4' }
 ]
 
+const WHATSAPP = `https://wa.me/447833889202?text=${encodeURIComponent('Hello, I would like a quote for: ')}`
+
+const faqs = [
+  ['How do I get a quote?', 'Call, send a WhatsApp message or email us with the work you need. Online estimates are available, and photos of the space help.'],
+  ['Are quotes free?', 'Yes, we offer free quotations.'],
+  ['Where do you work?', 'We are based in London and work for both homes and businesses.'],
+  ['Do you supply the paint and materials?', 'Your written quote sets out the work, the materials and the price, so you know what is included before we start.'],
+  ['How do deposits and payment work?', 'Any deposit, the payment due date and accepted payment methods are stated in your written quote and agreed before work starts.'],
+  ['When are you open?', 'Monday to Friday, 9:00 am to 7:00 pm.']
+]
+
 const planks = (w) => `repeating-linear-gradient(90deg,#B89A74 0 ${w}px,#8F7453 ${w}px ${w + 2}px)`
 
 const services = [
@@ -96,6 +107,16 @@ function Home() {
 
         <Reviews />
 
+        <section id="faq" className="faq">
+          <h2>Common questions</h2>
+          {faqs.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+
         <section id="contact" className="contact">
           <div className="quote">
             <h2>Get your free quote.</h2>
@@ -119,6 +140,11 @@ function Home() {
         <div><Mark size={24} /><span>© 2026 Steady Painting and Decoration · steadypaintjob.com. All rights reserved.</span></div>
         <div><a href="/privacy">Privacy policy</a><a href="/terms">Terms and conditions</a></div>
       </footer>
+
+      <div className="bar">
+        <a href="tel:07833889202">Call</a>
+        <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
     </div>
   )
 }

@@ -88,3 +88,15 @@ cite{font-style:normal;font-weight:500}
 .password input{flex:1;min-width:0;border:0}
 .password button{width:48px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#1C2321}
 .password button:hover{transform:none}
+.faq{max-width:720px;margin:0 auto;padding-bottom:96px}
+.faq h2{font-size:clamp(30px,6vw,40px);margin-bottom:24px}
+.faq details{border-bottom:1px solid #1C2321}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:500}
+.faq details p{padding-bottom:18px}
+.bar{display:none}
+@media (max-width:700px){
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#F3F2ED;border-top:1px solid #1C2321}
+.bar a{min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;background:#1C2321;color:#F3F2ED}
+.bar a+a{background:#1F6B45}
+footer{padding-bottom:100px}
+}
