@@ -18,6 +18,8 @@ export async function query(text, params = []) {
       data jsonb not null,
       updated_at timestamptz not null default now()
     )`))
+    // ratings were dropped; this lets older tables accept reviews without one
+    .then(() => sql.query('alter table reviews alter column rating drop not null'))
     .catch((e) => { ready = undefined; throw e })
   await ready
   return sql.query(text, params)

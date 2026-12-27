@@ -121,12 +121,8 @@ h2,.quote h2{font-size:40px;line-height:48px}
 .reviews{padding-bottom:96px}
 .reviews-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
 .summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.summary strong{font-size:24px;line-height:32px;font-weight:700}
 .reviews button.btn{border:0}
 .reviews .status:not(:empty){margin-top:16px;padding:12px 16px;background:#E4EADF;border-radius:8px}
-.stars{display:inline-flex;gap:4px}
-.star{fill:none;stroke:#8A6314;stroke-width:1.5;stroke-linejoin:round}
-.star.on{fill:#D9A441;stroke:#D9A441}
 .reviews .grid{margin-top:32px}
 .reviews blockquote{margin:0;padding:24px;background:#fff;border:1px solid #E4E2DA;border-radius:16px;display:flex;flex-direction:column;gap:16px;overflow-wrap:anywhere}
 .reviews blockquote footer{display:flex;align-items:center;gap:12px;margin-top:auto}
@@ -134,13 +130,8 @@ h2,.quote h2{font-size:40px;line-height:48px}
 cite{display:block;font-style:normal;font-weight:700;font-size:14px;line-height:20px}
 .reviews small{display:block;color:#5C6461}
 .reviews form{max-width:560px;margin-top:24px;padding:24px;background:#fff;border:1px solid #E4E2DA;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.reviews fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap}
-.reviews legend{font-size:14px;line-height:20px;font-weight:500;margin-bottom:4px}
 .reviews label{width:100%;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px;font-weight:500}
-.reviews label.pick{position:relative;width:48px;height:48px;align-items:center;justify-content:center;cursor:pointer}
-.reviews .pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.reviews .pick:focus-within{outline:4px solid #D9A441;border-radius:8px}
 .reviews .trap{position:absolute;left:-9999px}
 .note{font-size:12px;line-height:16px}
 .more{margin-top:24px;min-height:48px;padding:12px 24px;background:transparent;color:#1C2321;border:1px solid #1C2321;border-radius:8px}
-.reviews input:not([type=radio]),.reviews textarea{width:100%;font:inherit;font-size:16px;padding:12px;background:#fff;color:#1C2321;border:1px solid #C9C6BC}
+.reviews input,.reviews textarea{width:100%;font:inherit;font-size:16px;padding:12px;background:#fff;color:#1C2321;border:1px solid #C9C6BC}

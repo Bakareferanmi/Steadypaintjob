@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      return res.status(200).json(await query('select id, name, rating, message, approved, created_at from reviews order by approved, created_at desc limit 300'))
+      return res.status(200).json(await query('select id, name, message, approved, created_at from reviews order by approved, created_at desc limit 300'))
     }
     if (req.method === 'PUT') {
       const content = req.body?.content

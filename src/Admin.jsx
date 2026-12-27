@@ -103,7 +103,7 @@ export default function Admin() {
           {list.length === 0 && <p>No reviews yet.</p>}
       {list.map((r) => (
         <article key={r.id}>
-          <strong>{r.name}, {r.rating} out of 5</strong>
+          <strong>{r.name}</strong>
           <small>{new Date(r.created_at).toLocaleDateString('en-GB')} · {r.approved ? 'Live on website' : 'Waiting'}</small>
           <p>{r.message}</p>
           <div className="actions">

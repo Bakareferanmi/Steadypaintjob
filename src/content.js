@@ -136,7 +136,7 @@ export const defaults = {
       },
       {
         "heading": "What we collect",
-        "text": "Your name, phone number, email address, the address of the property, details of the job, any photos you send, and payment and invoice records. If you leave a review, your name, rating and comments, which we may publish on our website after checking them. Ask us at any time to remove your review."
+        "text": "Your name, phone number, email address, the address of the property, details of the job, any photos you send, and payment and invoice records. If you leave a review, your name and comments, which we may publish on our website after checking them. Ask us at any time to remove your review."
       },
       {
         "heading": "Why we use it",
