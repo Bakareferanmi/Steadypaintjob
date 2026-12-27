@@ -6,6 +6,7 @@ export default function Admin() {
   const [list, setList] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [show, setShow] = useState(false)
 
   async function call(key, method = 'GET', body) {
     const res = await fetch('/api/admin', {
@@ -50,7 +51,17 @@ export default function Admin() {
       <main className="admin">
         <h1>Review admin</h1>
         <form onSubmit={(e) => { e.preventDefault(); run(encodeURIComponent(password)) }}>
-          <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+          <label htmlFor="password">Password</label>
+          <div className="password">
+            <input id="password" type={show ? 'text' : 'password'} required autoComplete="current-password" autoCapitalize="none" spellCheck={false} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(!show)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="3" />
+                {show && <path d="M4 4l16 16" />}
+              </svg>
+            </button>
+          </div>
           <button className="btn" disabled={busy}>{busy ? 'Checking…' : 'Log in'}</button>
           <p role="alert">{error}</p>
         </form>

@@ -83,3 +83,8 @@ cite{font-style:normal;font-weight:500}
 .actions{display:flex;gap:12px}
 .actions button{min-height:44px;padding:10px 20px;background:transparent;color:#1C2321;border:1px solid #1C2321}
 .actions .primary{background:#1C2321;color:#F3F2ED}
+.admin label[for=password]{margin-bottom:-10px}
+.password{width:100%;display:flex;border:1px solid #1C2321;background:#fff}
+.password input{flex:1;min-width:0;border:0}
+.password button{width:48px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#1C2321}
+.password button:hover{transform:none}
