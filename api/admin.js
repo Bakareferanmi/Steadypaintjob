@@ -18,6 +18,15 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       return res.status(200).json(await query('select id, name, rating, message, approved, created_at from reviews order by approved, created_at desc limit 300'))
     }
+    if (req.method === 'PUT') {
+      const content = req.body?.content
+      const json = JSON.stringify(content ?? null)
+      if (!content || typeof content !== 'object' || Array.isArray(content) || json.length > 100000) {
+        return res.status(400).json({ error: 'That content is empty or too large.' })
+      }
+      await query('insert into site_content (id, data) values (1, $1::jsonb) on conflict (id) do update set data = excluded.data, updated_at = now()', [json])
+      return res.status(200).json({ ok: true })
+    }
     const id = Number(req.body?.id)
     if (!Number.isInteger(id)) return res.status(400).json({ error: 'Missing review.' })
     if (req.method === 'PATCH') {

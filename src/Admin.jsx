@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Editor from './Editor.jsx'
 
 export default function Admin() {
   const [password, setPassword] = useState('')
@@ -7,6 +8,15 @@ export default function Admin() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [show, setShow] = useState(false)
+  const [tab, setTab] = useState('reviews')
+  const [dirty, setDirty] = useState(false)
+
+  useEffect(() => {
+    if (!dirty) return
+    const warn = (e) => e.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty])
 
   async function call(key, method = 'GET', body) {
     const res = await fetch('/api/admin', {
@@ -40,6 +50,8 @@ export default function Admin() {
   }, [])
 
   function logout() {
+    if (dirty && !window.confirm('Leave without saving your changes?')) return
+    setDirty(false)
     sessionStorage.removeItem('admin')
     setToken('')
     setList(null)
@@ -73,14 +85,22 @@ export default function Admin() {
 
   return (
     <main className="admin">
-      <h1>Reviews</h1>
-      <p>{waiting} waiting for approval</p>
+      <h1>Site admin</h1>
       <div className="actions">
-        <button disabled={busy} onClick={() => run(token)}>Refresh</button>
+        <button aria-pressed={tab === 'reviews'} onClick={() => setTab('reviews')}>Reviews ({waiting})</button>
+        <button aria-pressed={tab === 'site'} onClick={() => setTab('site')}>Edit site</button>
         <button onClick={logout}>Log out</button>
       </div>
-      <p role="alert">{error}</p>
-      {list.length === 0 && <p>No reviews yet.</p>}
+
+      {/* stays mounted so unsaved edits survive switching tabs */}
+      <div hidden={tab !== 'site'}><Editor token={token} call={call} onDirty={setDirty} /></div>
+
+      {tab === 'reviews' && (
+        <>
+          <p>{waiting} waiting for approval</p>
+          <div className="actions"><button disabled={busy} onClick={() => run(token)}>Refresh</button></div>
+          <p role="alert">{error}</p>
+          {list.length === 0 && <p>No reviews yet.</p>}
       {list.map((r) => (
         <article key={r.id}>
           <strong>{r.name}, {r.rating} out of 5</strong>
@@ -92,6 +112,8 @@ export default function Admin() {
           </div>
         </article>
       ))}
+        </>
+      )}
     </main>
   )
 }

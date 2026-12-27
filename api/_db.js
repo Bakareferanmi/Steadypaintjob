@@ -12,7 +12,13 @@ export async function query(text, params = []) {
     message text not null check (char_length(message) between 10 and 600),
     approved boolean not null default false,
     created_at timestamptz not null default now()
-  )`).catch((e) => { ready = undefined; throw e })
+  )`)
+    .then(() => sql.query(`create table if not exists site_content (
+      id int primary key check (id = 1),
+      data jsonb not null,
+      updated_at timestamptz not null default now()
+    )`))
+    .catch((e) => { ready = undefined; throw e })
   await ready
   return sql.query(text, params)
 }

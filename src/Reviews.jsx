@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export default function Reviews() {
+export default function Reviews({ text }) {
   const [list, setList] = useState(null)
   const [status, setStatus] = useState('')
 
@@ -40,7 +40,7 @@ export default function Reviews() {
 
   return (
     <section id="reviews" className="reviews">
-      <h2>Reviews</h2>
+      <h2>{text.heading}</h2>
       {list.length > 0 && (
         <div className="grid">
           {list.map((r) => (
@@ -53,7 +53,7 @@ export default function Reviews() {
         </div>
       )}
       <form onSubmit={submit}>
-        <h3>Leave a review</h3>
+        <h3>{text.formHeading}</h3>
         <label>Your name<input name="name" required minLength={2} maxLength={60} /></label>
         <label>Rating
           <select name="rating" required defaultValue="">
