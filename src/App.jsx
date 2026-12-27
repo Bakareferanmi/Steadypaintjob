@@ -31,7 +31,10 @@ function linkify(text) {
   })
 }
 
-const lines = (text) => text.split('\n').map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)
+// the last line of the headline gets the painted underline
+const lines = (text) => text.split('\n').map((l, i, all) => (
+  <span key={i}>{i > 0 && <br />}<span className={i === all.length - 1 ? 'stroke' : undefined}>{l}</span></span>
+))
 
 function Mark({ size, label }) {
   return (
@@ -46,6 +49,7 @@ function Home() {
   const c = useContent()
   const { business, top, services, quote } = c
   const [colour, setColour] = useState(0)
+  const [before, setBefore] = useState(null)
   const [picked, setPicked] = useState([])
   const wall = c.wallColours[colour] ?? c.wallColours[0]
   const tel = `tel:${business.phone.replace(/[^\d+]/g, '')}`
@@ -77,8 +81,9 @@ function Home() {
 
           <div className="room" role="img" aria-label="A painted room corner">
             <div className="ceiling" />
-            <div className="wallarea">
-              <div className="paint" style={{ backgroundColor: wall?.colour }} />
+            <div className="wallarea" style={before ? { background: before } : undefined}>
+              {/* a new key restarts the roller sweep over the previous colour */}
+              <div key={colour} className={before ? 'paint again' : 'paint'} style={{ backgroundColor: wall?.colour }} />
               <div className="shade" />
             </div>
             <div className="skirting" />
@@ -89,7 +94,7 @@ function Home() {
               <span>{top.wallLabel}: <strong>{wall.name}</strong></span>
               <div>
                 {c.wallColours.map((w, i) => (
-                  <button key={i} className="swatch" style={{ background: w.colour }} aria-label={w.name} aria-pressed={w === wall} onClick={() => setColour(i)} />
+                  <button key={i} className="swatch" style={{ background: w.colour }} aria-label={w.name} aria-pressed={w === wall} onClick={() => { if (w !== wall) { setBefore(wall.colour); setColour(i) } }} />
                 ))}
               </div>
             </div>

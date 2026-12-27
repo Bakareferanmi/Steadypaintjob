@@ -23,7 +23,8 @@ strong{font-weight:500}
 .room{width:100%;height:520px;display:flex;flex-direction:column;margin-top:24px}
 .ceiling{height:36px;background:#FBFAF6;border-bottom:6px solid #E2E0D8}
 .wallarea{flex:1;position:relative;background:#E6E3DA}
-.paint{position:absolute;inset:0;transform-origin:left;animation:paint 1.4s .4s cubic-bezier(.6,0,.2,1) both;transition:background-color .7s}
+.paint{position:absolute;inset:0;transform-origin:left;animation:paint 1.4s .4s cubic-bezier(.6,0,.2,1) both}
+.paint.again{animation-duration:.8s;animation-delay:0s}
 .shade{position:absolute;top:0;bottom:0;right:0;width:32%;background:rgba(0,0,0,.12)}
 .skirting{height:22px;background:#FBFAF6}
 .floor{height:96px}
@@ -61,7 +62,14 @@ footer div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes paint{from{transform:scaleX(0)}}
 @supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.stroke{background:linear-gradient(#D9A441,#D9A441) left bottom/100% .1em no-repeat;padding-bottom:.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:stroke .9s 1s cubic-bezier(.6,0,.2,1) both}
+@keyframes stroke{from{background-size:0 .1em}}
+@supports (interpolate-size:allow-keywords){
+.faq{interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.faq details[open]::details-content{height:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.faq details::details-content{transition:none}}
 .reviews{padding-bottom:96px}
 .reviews>h2{font-size:40px;margin-bottom:32px}
 .reviews blockquote{margin:0;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
