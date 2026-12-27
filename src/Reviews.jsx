@@ -1,18 +1,14 @@
 import { useEffect, useState } from 'react'
 
-const API = import.meta.env.VITE_REVIEWS_URL
-
-// The section stays hidden until the Google script link is set
-export const reviewsOn = Boolean(API)
-
 export default function Reviews() {
-  const [list, setList] = useState([])
+  const [list, setList] = useState(null)
   const [status, setStatus] = useState('')
 
   useEffect(() => {
-    fetch(API)
-      .then((r) => (r.ok ? r.json() : []))
-      .then(setList)
+    // the section stays hidden until the database answers
+    fetch('/api/reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rows) => Array.isArray(rows) && setList(rows))
       .catch(() => {})
   }, [])
 
@@ -23,22 +19,24 @@ export default function Reviews() {
     if (data.get('website')) return // spam trap: real visitors never see this field
     setStatus('Sending…')
     try {
-      // no Content-Type header, so Google accepts it without a preflight check
-      const res = await fetch(API, {
+      const res = await fetch('/api/reviews', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: data.get('name').trim(),
           rating: Number(data.get('rating')),
           message: data.get('message').trim()
         })
       })
-      if (!res.ok || !(await res.json()).ok) throw new Error()
+      if (!res.ok) throw new Error()
       form.reset()
       setStatus('Thank you. Your review will appear once it has been checked.')
     } catch {
       setStatus('Sorry, that did not send. Please try again.')
     }
   }
+
+  if (!list) return null
 
   return (
     <section id="reviews" className="reviews">

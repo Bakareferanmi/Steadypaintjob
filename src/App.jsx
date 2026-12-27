@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import legal from './legal.js'
-import Reviews, { reviewsOn } from './Reviews.jsx'
+import Reviews from './Reviews.jsx'
+import Admin from './Admin.jsx'
 
 const PHONE = '07833 889202'
 const EMAIL = 'steadyarif365@gmail.com'
@@ -93,7 +94,7 @@ function Home() {
           </div>
         </section>
 
-        {reviewsOn && <Reviews />}
+        <Reviews />
 
         <section id="contact" className="contact">
           <div className="quote">
@@ -141,6 +142,7 @@ function Legal({ page }) {
 }
 
 export default function App({ path }) {
+  if (path === '/admin') return <Admin />
   if (path === '/privacy') return <Legal page={legal.privacy} />
   if (path === '/terms') return <Legal page={legal.terms} />
   return <Home />
