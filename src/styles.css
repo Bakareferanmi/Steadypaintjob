@@ -125,3 +125,7 @@ h2,.quote h2{font-size:40px;line-height:48px}
 .legal h2{font-size:20px;line-height:28px}
 }
 @media (min-width:1000px){.hero h1{font-size:80px;line-height:88px}}
+/* rounded corners, on the 4-point grid */
+.btn,.chips button,.actions button,.swatch{border-radius:8px}
+.reviews input,.reviews select,.reviews textarea,.editor input,.editor textarea,.editor select,.admin input,.password{border-radius:8px}
+.password input{border-radius:8px 0 0 8px}
