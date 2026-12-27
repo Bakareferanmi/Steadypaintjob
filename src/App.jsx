@@ -4,11 +4,11 @@ import { defaults, merge } from './content.js'
 import Reviews from './Reviews.jsx'
 import Admin from './Admin.jsx'
 
-const planks = (w) => `repeating-linear-gradient(90deg,#B89A74 0 ${w}px,#8F7453 ${w}px ${w + 2}px)`
+const planks = (w) => `repeating-linear-gradient(90deg,#B89A74 0 ${w}px,#8F7453 ${w}px ${w + 4}px)`
 
 function tone({ colour, texture }) {
-  if (texture === 'planks') return planks(46)
-  if (texture === 'pebbledash') return `radial-gradient(#6F675A 30%,transparent 32%) 0 0/11px 11px,${colour}`
+  if (texture === 'planks') return planks(48)
+  if (texture === 'pebbledash') return `radial-gradient(#6F675A 30%,transparent 32%) 0 0/12px 12px,${colour}`
   return colour
 }
 
@@ -84,7 +84,7 @@ function Home() {
               <div className="shade" />
             </div>
             <div className="skirting" />
-            <div className="floor" style={{ background: planks(118) }} />
+            <div className="floor" style={{ background: planks(120) }} />
           </div>
           {wall && (
             <div className="picker">
@@ -149,7 +149,7 @@ function Home() {
       </footer>
 
       <a className="whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>
       </a>
     </div>
   )
