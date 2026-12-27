@@ -31,10 +31,7 @@ function linkify(text) {
   })
 }
 
-// the last line of the headline gets the painted underline
-const lines = (text) => text.split('\n').map((l, i, all) => (
-  <span key={i}>{i > 0 && <br />}<span className={i === all.length - 1 ? 'stroke' : undefined}>{l}</span></span>
-))
+const lines = (text) => text.split('\n').map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)
 
 function Mark({ size, label }) {
   return (

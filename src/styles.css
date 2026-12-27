@@ -62,8 +62,6 @@ footer div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes paint{from{transform:scaleX(0)}}
 @supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-.stroke{background:linear-gradient(#D9A441,#D9A441) left bottom/100% .1em no-repeat;padding-bottom:.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:stroke .9s 1s cubic-bezier(.6,0,.2,1) both}
-@keyframes stroke{from{background-size:0 .1em}}
 @supports (interpolate-size:allow-keywords){
 .faq{interpolate-size:allow-keywords}
 .faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
