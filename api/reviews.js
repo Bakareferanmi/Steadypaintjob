@@ -3,7 +3,7 @@ import { query } from './_db.js'
 export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
-      const rows = await query('select id, name, rating, message from reviews where approved order by created_at desc limit 12')
+      const rows = await query('select id, name, rating, message, created_at from reviews where approved order by created_at desc limit 500')
       return res.status(200).json(rows)
     }
     if (req.method === 'POST') {
