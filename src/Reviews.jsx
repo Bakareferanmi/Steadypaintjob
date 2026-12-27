@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
+const API = import.meta.env.VITE_REVIEWS_URL
 
-// The section stays hidden until both Supabase values are set
-export const reviewsOn = Boolean(URL_ && KEY)
+// The section stays hidden until the Google script link is set
+export const reviewsOn = Boolean(API)
 
 export default function Reviews() {
   const [list, setList] = useState([])
   const [status, setStatus] = useState('')
 
   useEffect(() => {
-    fetch(`${URL_}/rest/v1/reviews?select=id,name,rating,message&approved=eq.true&order=created_at.desc&limit=12`, { headers: { apikey: KEY } })
+    fetch(API)
       .then((r) => (r.ok ? r.json() : []))
       .then(setList)
       .catch(() => {})
@@ -24,16 +23,16 @@ export default function Reviews() {
     if (data.get('website')) return // spam trap: real visitors never see this field
     setStatus('Sending…')
     try {
-      const res = await fetch(`${URL_}/rest/v1/reviews`, {
+      // no Content-Type header, so Google accepts it without a preflight check
+      const res = await fetch(API, {
         method: 'POST',
-        headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({
           name: data.get('name').trim(),
           rating: Number(data.get('rating')),
           message: data.get('message').trim()
         })
       })
-      if (!res.ok) throw new Error()
+      if (!res.ok || !(await res.json()).ok) throw new Error()
       form.reset()
       setStatus('Thank you. Your review will appear once it has been checked.')
     } catch {
