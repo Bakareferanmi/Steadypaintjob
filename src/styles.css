@@ -93,10 +93,6 @@ cite{font-style:normal;font-weight:500}
 .faq details{border-bottom:1px solid #1C2321}
 .faq summary{cursor:pointer;padding:18px 0;font-weight:500}
 .faq details p{padding-bottom:18px}
-.bar{display:none}
-@media (max-width:700px){
-.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#F3F2ED;border-top:1px solid #1C2321}
-.bar a{min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;background:#1C2321;color:#F3F2ED}
-.bar a+a{background:#1F6B45}
-footer{padding-bottom:100px}
-}
+.whatsapp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.whatsapp:hover{opacity:1;transform:scale(1.06)}
+footer{padding-bottom:96px}

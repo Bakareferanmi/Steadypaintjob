@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { siWhatsapp } from 'simple-icons'
 import legal from './legal.js'
 import Reviews from './Reviews.jsx'
 import Admin from './Admin.jsx'
@@ -141,10 +142,9 @@ function Home() {
         <div><a href="/privacy">Privacy policy</a><a href="/terms">Terms and conditions</a></div>
       </footer>
 
-      <div className="bar">
-        <a href="tel:07833889202">Call</a>
-        <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
-      </div>
+      <a className="whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>
+      </a>
     </div>
   )
 }
