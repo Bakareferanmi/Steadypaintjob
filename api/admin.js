@@ -6,7 +6,7 @@ const hash = (v) => createHash('sha256').update(v).digest()
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   const secret = process.env.ADMIN_PASSWORD
-  if (!secret || secret.length < 12) return res.status(503).json({ error: 'Set ADMIN_PASSWORD (12 characters or more) in Vercel.' })
+  if (!secret || secret.length < 8) return res.status(503).json({ error: 'Set ADMIN_PASSWORD (8 characters or more) in Vercel.' })
 
   const given = String(req.headers.authorization ?? '').replace(/^Bearer /, '')
   if (!timingSafeEqual(hash(given), hash(encodeURIComponent(secret)))) {
