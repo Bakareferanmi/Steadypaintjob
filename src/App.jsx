@@ -137,8 +137,7 @@ function Legal({ page }) {
   )
 }
 
-export default function App() {
-  const path = window.location.pathname.replace(/\/$/, '')
+export default function App({ path }) {
   if (path === '/privacy') return <Legal page={legal.privacy} />
   if (path === '/terms') return <Legal page={legal.terms} />
   return <Home />
