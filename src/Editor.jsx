@@ -3,7 +3,7 @@ import { defaults, merge } from './content.js'
 
 const titles = {
   business: 'Business details', top: 'Top of the page', wallColours: 'Wall colours',
-  servicesHeading: 'Services heading', services: 'Services', reviews: 'Reviews section',
+  servicesHeading: 'Services heading', servicesIntro: 'Services introduction', services: 'Services', reviews: 'Reviews section',
   faqHeading: 'Questions heading', faqs: 'Questions and answers', quote: 'Quote section',
   privacy: 'Privacy policy', terms: 'Terms and conditions',
   whatsappNumber: 'WhatsApp number (with country code, no +)', wallLabel: 'Colour picker label',
@@ -49,7 +49,7 @@ function Field({ name, value, shape, onChange }) {
   let input
   if (name === 'colour') input = <input type="color" value={value} onChange={change} />
   else if (name === 'texture') input = <select value={value} onChange={change}><option value="plain">Plain colour</option><option value="pebbledash">Pebbledash</option><option value="planks">Floor planks</option></select>
-  else if (['text', 'headline', 'intro', 'answer', 'note', 'copyright'].includes(name)) input = <textarea rows={name === 'text' ? 6 : 3} value={value} onChange={change} />
+  else if (['text', 'headline', 'intro', 'servicesIntro', 'answer', 'note', 'copyright'].includes(name)) input = <textarea rows={name === 'text' ? 6 : 3} value={value} onChange={change} />
   else input = <input value={value} onChange={change} />
   return <label>{label(name ?? 'value')}{input}</label>
 }

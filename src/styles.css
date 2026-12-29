@@ -135,3 +135,4 @@ cite{display:block;font-style:normal;font-weight:700;font-size:14px;line-height:
 .note{font-size:12px;line-height:16px}
 .more{margin-top:24px;min-height:48px;padding:12px 24px;background:transparent;color:#1C2321;border:1px solid #1C2321;border-radius:8px}
 .reviews input,.reviews textarea{width:100%;font:inherit;font-size:16px;padding:12px;background:#fff;color:#1C2321;border:1px solid #C9C6BC}
+.services>.intro{max-width:640px;margin:-16px 0 32px}

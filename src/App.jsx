@@ -100,6 +100,7 @@ function Home() {
 
         <section id="services" className="services">
           <h2 className="reveal">{c.servicesHeading}</h2>
+          <p className="intro">{c.servicesIntro}</p>
           <div className="grid">
             {services.map((s, i) => (
               <article key={i} className="reveal">

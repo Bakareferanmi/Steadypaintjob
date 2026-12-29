@@ -40,6 +40,7 @@ export const defaults = {
     }
   ],
   "servicesHeading": "What we do",
+  "servicesIntro": "Handyman and decorating help in London, from filling cracks and plastering to painting your hallway or front room.",
   "services": [
     {
       "name": "Interior finishes",
