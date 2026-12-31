@@ -30,13 +30,15 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const image = String(req.body?.image ?? '')
       const caption = String(req.body?.caption ?? '').trim().slice(0, 80)
+      const thumb = String(req.body?.thumb ?? '')
       // "/9j/" is how every JPEG starts in base64
-      if (!image.startsWith('/9j/') || image.length > 1500000 || !/^[A-Za-z0-9+/]+=*$/.test(image)) {
+      const isJpeg = (s, max) => s.startsWith('/9j/') && s.length <= max && /^[A-Za-z0-9+/]+=*$/.test(s)
+      if (!isJpeg(image, 1500000) || !isJpeg(thumb, 300000)) {
         return res.status(400).json({ error: 'That photo could not be used.' })
       }
       const [{ count }] = await query('select count(*)::int as count from gallery')
       if (count >= 300) return res.status(400).json({ error: 'The gallery is full. Delete some photos first.' })
-      await query('insert into gallery (caption, image) values ($1, $2)', [caption, image])
+      await query('insert into gallery (caption, image, thumb) values ($1, $2, $3)', [caption, image, thumb])
       return res.status(201).json({ ok: true })
     }
     if (req.method === 'DELETE' && req.body?.photo !== undefined) {
