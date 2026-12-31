@@ -20,6 +20,12 @@ export async function query(text, params = []) {
     )`))
     // ratings were dropped; this lets older tables accept reviews without one
     .then(() => sql.query('alter table reviews alter column rating drop not null'))
+    .then(() => sql.query(`create table if not exists gallery (
+      id bigint generated always as identity primary key,
+      caption text not null default '' check (char_length(caption) <= 80),
+      image text not null,
+      created_at timestamptz not null default now()
+    )`))
     .catch((e) => { ready = undefined; throw e })
   await ready
   return sql.query(text, params)

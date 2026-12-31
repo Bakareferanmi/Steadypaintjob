@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { siWhatsapp } from 'simple-icons'
 import { defaults, merge } from './content.js'
 import Reviews from './Reviews.jsx'
+import Gallery from './Gallery.jsx'
 import Admin from './Admin.jsx'
 
 const planks = (w) => `repeating-linear-gradient(90deg,#B89A74 0 ${w}px,#8F7453 ${w}px ${w + 4}px)`
@@ -33,6 +34,17 @@ function linkify(text) {
 
 const lines = (text) => text.split('\n').map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)
 
+function usePhotos() {
+  const [photos, setPhotos] = useState([])
+  useEffect(() => {
+    fetch('/api/gallery')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rows) => Array.isArray(rows) && setPhotos(rows))
+      .catch(() => {})
+  }, [])
+  return photos
+}
+
 function Mark({ size, label }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
@@ -44,6 +56,7 @@ function Mark({ size, label }) {
 
 function Home() {
   const c = useContent()
+  const photos = usePhotos()
   const { business, top, services, quote } = c
   const [colour, setColour] = useState(0)
   const [before, setBefore] = useState(null)
@@ -63,6 +76,7 @@ function Home() {
         <Mark size={64} label={business.name} />
         <nav>
           <a href="#services">Services</a>
+          {photos.length > 0 && <a href="#gallery">Gallery</a>}
           <a href="#contact">Free quote</a>
           <a href={tel}><strong>{business.phone}</strong></a>
         </nav>
@@ -110,6 +124,8 @@ function Home() {
             ))}
           </div>
         </section>
+
+        <Gallery heading={c.galleryHeading} photos={photos} />
 
         <Reviews text={c.reviews} />
 

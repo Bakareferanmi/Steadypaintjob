@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Editor from './Editor.jsx'
+import Photos from './Photos.jsx'
 
 export default function Admin() {
   const [password, setPassword] = useState('')
@@ -88,12 +89,15 @@ export default function Admin() {
       <h1>Site admin</h1>
       <div className="actions">
         <button aria-pressed={tab === 'reviews'} onClick={() => setTab('reviews')}>Reviews ({waiting})</button>
+        <button aria-pressed={tab === 'gallery'} onClick={() => setTab('gallery')}>Gallery</button>
         <button aria-pressed={tab === 'site'} onClick={() => setTab('site')}>Edit site</button>
         <button onClick={logout}>Log out</button>
       </div>
 
       {/* stays mounted so unsaved edits survive switching tabs */}
       <div hidden={tab !== 'site'}><Editor token={token} call={call} onDirty={setDirty} /></div>
+
+      {tab === 'gallery' && <Photos token={token} call={call} />}
 
       {tab === 'reviews' && (
         <>

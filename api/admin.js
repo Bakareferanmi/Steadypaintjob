@@ -27,6 +27,24 @@ export default async function handler(req, res) {
       await query('insert into site_content (id, data) values (1, $1::jsonb) on conflict (id) do update set data = excluded.data, updated_at = now()', [json])
       return res.status(200).json({ ok: true })
     }
+    if (req.method === 'POST') {
+      const image = String(req.body?.image ?? '')
+      const caption = String(req.body?.caption ?? '').trim().slice(0, 80)
+      // "/9j/" is how every JPEG starts in base64
+      if (!image.startsWith('/9j/') || image.length > 1500000 || !/^[A-Za-z0-9+/]+=*$/.test(image)) {
+        return res.status(400).json({ error: 'That photo could not be used.' })
+      }
+      const [{ count }] = await query('select count(*)::int as count from gallery')
+      if (count >= 300) return res.status(400).json({ error: 'The gallery is full. Delete some photos first.' })
+      await query('insert into gallery (caption, image) values ($1, $2)', [caption, image])
+      return res.status(201).json({ ok: true })
+    }
+    if (req.method === 'DELETE' && req.body?.photo !== undefined) {
+      const photo = Number(req.body.photo)
+      if (!Number.isSafeInteger(photo)) return res.status(400).json({ error: 'Missing photo.' })
+      await query('delete from gallery where id = $1', [photo])
+      return res.status(200).json({ ok: true })
+    }
     const id = Number(req.body?.id)
     if (!Number.isInteger(id)) return res.status(400).json({ error: 'Missing review.' })
     if (req.method === 'PATCH') {

@@ -3,7 +3,7 @@ import { defaults, merge } from './content.js'
 
 const titles = {
   business: 'Business details', top: 'Top of the page', wallColours: 'Wall colours',
-  servicesHeading: 'Services heading', servicesIntro: 'Services introduction', services: 'Services', reviews: 'Reviews section',
+  servicesHeading: 'Services heading', servicesIntro: 'Services introduction', services: 'Services', reviews: 'Reviews section', galleryHeading: 'Gallery heading',
   faqHeading: 'Questions heading', faqs: 'Questions and answers', quote: 'Quote section',
   privacy: 'Privacy policy', terms: 'Terms and conditions',
   whatsappNumber: 'WhatsApp number (with country code, no +)', wallLabel: 'Colour picker label',
