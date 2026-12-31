@@ -91,6 +91,7 @@ export const defaults = {
       "texture": "planks"
     }
   ],
+  "galleryHeading": "Our work",
   "reviews": {
     "heading": "Reviews",
     "formHeading": "Leave a review"
