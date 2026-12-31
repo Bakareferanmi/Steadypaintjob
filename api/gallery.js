@@ -7,7 +7,9 @@ export default async function handler(req, res) {
     if (req.query?.id !== undefined) {
       const id = Number(req.query.id)
       if (!Number.isSafeInteger(id)) return res.status(400).json({ error: 'Missing photo.' })
-      const [row] = await query('select image from gallery where id = $1', [id])
+      // older photos have no thumbnail, so they fall back to the full photo
+      const column = req.query.size === 'thumb' ? 'coalesce(thumb, image)' : 'image'
+      const [row] = await query(`select ${column} as image from gallery where id = $1`, [id])
       if (!row) return res.status(404).json({ error: 'Photo not found.' })
       res.setHeader('Content-Type', 'image/jpeg')
       res.setHeader('X-Content-Type-Options', 'nosniff')

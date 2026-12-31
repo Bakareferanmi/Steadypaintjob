@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const photoUrl = (p) => `/api/gallery?id=${p.id}`
+const photoUrl = (p) => `/api/gallery?id=${p.id}`
+export const thumbUrl = (p) => `${photoUrl(p)}&size=thumb`
 
 export default function Gallery({ heading, photos }) {
   const [shown, setShown] = useState(9)
@@ -20,7 +21,7 @@ export default function Gallery({ heading, photos }) {
         {photos.slice(0, shown).map((p) => (
           <figure key={p.id}>
             <button aria-label={`Enlarge ${p.caption || 'photo'}`} onClick={() => setActive(p)}>
-              <img src={photoUrl(p)} alt={p.caption || 'Our painting and decorating work'} loading="lazy" />
+              <img src={thumbUrl(p)} alt={p.caption || 'Our painting and decorating work'} loading="lazy" />
             </button>
             {p.caption && <figcaption>{p.caption}</figcaption>}
           </figure>
