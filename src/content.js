@@ -8,7 +8,7 @@ export const defaults = {
     "location": "London",
     "hours": "Monday to Friday, 9:00 am to 7:00 pm",
     "website": "steadypaintjob.com",
-    "copyright": "© 2026 Steady Painting and Decoration · steadypaintjob.com. All rights reserved."
+    "copyright": "© 2027 Steady Painting and Decoration · steadypaintjob.com. All rights reserved."
   },
   "top": {
     "tagline": "Professional painters and decorators in London",
